@@ -45,30 +45,7 @@
       --max-w: 1120px;
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #121311;
-        --bg-elevated: #181916;
-        --bg-subtle: #1f211d;
-        --surface-hover: #22241f;
-        --ink: #e9e7e0;
-        --ink-secondary: #a19f96;
-        --ink-muted: #737169;
-        --border: rgba(233, 231, 224, 0.09);
-        --border-strong: rgba(233, 231, 224, 0.22);
-        --accent: #8fa393;
-        --accent-soft: rgba(143, 163, 147, 0.12);
-        --accent-ink: #121311;
-        --spotlight: rgba(143, 163, 147, 0.08);
-        --nav-bg: rgba(18, 19, 17, 0.82);
-        --intro-bg: #0c0d0b;
-        --intro-ink: #e9e7e0;
-        --intro-muted: #7c7a72;
-        --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25), 0 12px 30px rgba(0, 0, 0, 0.22);
-      }
-    }
-
-    /* Optional manual override if user toggles theme button */
+    /* Light theme is default; explicit dark mode toggle via html[data-theme="dark"] */
     html[data-theme="light"] {
       --bg: #f4f3ef;
       --bg-elevated: #faf9f6;
@@ -102,6 +79,9 @@
       --accent-ink: #121311;
       --spotlight: rgba(143, 163, 147, 0.08);
       --nav-bg: rgba(18, 19, 17, 0.82);
+      --intro-bg: #0c0d0b;
+      --intro-ink: #e9e7e0;
+      --intro-muted: #7c7a72;
       --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25), 0 12px 30px rgba(0, 0, 0, 0.22);
     }
 
@@ -586,13 +566,16 @@
     }
 
     .theme-btn {
-      width: 38px;
       height: 38px;
+      padding: 0 11px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
       color: var(--ink-secondary);
       transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
     }
@@ -1210,6 +1193,203 @@
     }
 
     /* ==========================================================================
+       ML PROJECTS — DIRECTORY / FOLDER EXPLORER
+       ========================================================================== */
+    .ml-directory {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .dir-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding: 13px 22px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+    }
+
+    .dir-path {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+
+    .dir-path-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .dir-meta {
+      color: var(--ink-muted);
+      font-size: 0.72rem;
+    }
+
+    .dir-columns {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.95fr) minmax(0, 1.5fr) minmax(130px, auto);
+      gap: 20px;
+      padding: 10px 22px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      background: var(--bg);
+    }
+
+    .dir-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dir-entry {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(220px, 0.95fr) minmax(0, 1.5fr) minmax(130px, auto);
+      gap: 16px 20px;
+      align-items: start;
+      padding: 22px;
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.25s ease;
+    }
+
+    .dir-entry:last-child {
+      border-bottom: none;
+    }
+
+    .dir-entry::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--accent);
+      transform: scaleY(0);
+      transform-origin: center;
+      transition: transform 0.28s var(--ease-out);
+    }
+
+    .dir-entry:hover {
+      background: var(--surface-hover);
+    }
+
+    .dir-entry:hover::before {
+      transform: scaleY(1);
+    }
+
+    .dir-name-col {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .dir-icon {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--ink-muted);
+      transition: color 0.25s ease, transform 0.25s var(--ease-out);
+    }
+
+    .dir-entry:hover .dir-icon {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .dir-name-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .dir-slug {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      overflow-wrap: anywhere;
+    }
+
+    .dir-title {
+      font-family: var(--font-sans);
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .dir-perms {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--ink-muted);
+    }
+
+    .dir-desc-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .dir-desc {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+    }
+
+    .dir-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .dir-chip {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-muted);
+    }
+
+    .dir-action-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: flex-start;
+      gap: 6px;
+      padding-top: 2px;
+    }
+
+    .dir-local-note {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      text-align: right;
+    }
+
+    /* ==========================================================================
        SKILLS MATRIX
        ========================================================================== */
     .skills-grid {
@@ -1589,6 +1769,29 @@
       .card-featured {
         grid-column: span 1;
       }
+
+      .dir-columns {
+        display: none;
+      }
+
+      .dir-entry {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 18px;
+      }
+
+      .dir-bar {
+        padding: 12px 18px;
+      }
+
+      .dir-action-col {
+        align-items: flex-start;
+        padding-top: 4px;
+      }
+
+      .dir-local-note {
+        text-align: left;
+      }
     }
 
     @media (max-width: 560px) {
@@ -1663,6 +1866,17 @@
 
       .brand span:last-child {
         font-size: 0.88rem;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .theme-btn {
+        width: 38px;
+        padding: 0;
+      }
+
+      .theme-btn-label {
+        display: none;
       }
     }
 
@@ -1802,7 +2016,7 @@
           <li><a href="#work" class="nav-link" data-nav-target="work" data-cursor="link">Work</a></li>
           <li><a href="#earlier-builds" class="nav-link" data-nav-target="earlier-builds" data-cursor="link">Earlier
               Builds</a></li>
-          <li><a href="#ml-work" class="nav-link" data-nav-target="ml-work" data-cursor="link">ML Work</a></li>
+          <li><a href="#ml-projects" class="nav-link" data-nav-target="ml-projects" data-cursor="link">ML Projects</a></li>
           <li><a href="#skills" class="nav-link" data-nav-target="skills" data-cursor="link">Skills</a></li>
           <li><a href="#about" class="nav-link" data-nav-target="about" data-cursor="link">About</a></li>
           <li><a href="#contact" class="nav-link" data-nav-target="contact" data-cursor="link">Contact</a></li>
@@ -1810,15 +2024,13 @@
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme" title="Toggle theme"
-          data-cursor="link">
-          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Switch to dark theme" aria-pressed="false"
+          title="Switch to dark theme" data-cursor="link">
+          <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path
-              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
-            </path>
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
+          <span class="theme-btn-label" id="themeLabel">Dark</span>
         </button>
         <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer"
           aria-label="Open navigation menu" data-cursor="link">
@@ -1834,7 +2046,7 @@
       <ul>
         <li><a href="#work" class="mobile-nav-link">Work <span>01</span></a></li>
         <li><a href="#earlier-builds" class="mobile-nav-link">Earlier Builds <span>02</span></a></li>
-        <li><a href="#ml-work" class="mobile-nav-link">ML Work <span>03</span></a></li>
+        <li><a href="#ml-projects" class="mobile-nav-link">ML Projects <span>03</span></a></li>
         <li><a href="#skills" class="mobile-nav-link">Skills <span>04</span></a></li>
         <li><a href="#about" class="mobile-nav-link">About <span>05</span></a></li>
         <li><a href="#contact" class="mobile-nav-link">Contact <span>06</span></a></li>
@@ -2243,67 +2455,131 @@
       </div>
     </section>
 
-    <!-- 03. ML Work -->
-    <section id="ml-work">
+    <!-- 03. ML Projects (Directory) -->
+    <section id="ml-projects">
       <div class="container">
         <div class="section-head" data-reveal>
           <div>
-            <div class="section-index">03 / Foundations &amp; Practice</div>
-            <h2 class="section-title">ML Work</h2>
+            <div class="section-index">03 / Practice Directory</div>
+            <h2 class="section-title">ML Projects</h2>
           </div>
           <p class="section-note">
-            Hands-on notebooks and model fundamentals — where debugging failure cases built intuition before frameworks.
+            A working directory of notebooks, early API debugging, and standalone machine learning builds — unpolished by design, built to learn by breaking things.
           </p>
         </div>
 
-        <div class="projects-grid">
-          <article class="card card-spotlight" data-reveal data-cursor="card">
-            <div class="card-top">
-              <span class="card-eyebrow">LLM Fundamentals · Colab / Jupyter</span>
-              <span class="card-badge card-badge-muted">From Scratch</span>
-            </div>
-            <div>
-              <h3 class="card-title">Gemini API Foundations</h3>
-              <p class="card-desc" style="margin-top: 10px;">
-                First hands-on LLM work, wiring up the Gemini API from scratch in Colab/Jupyter. The real learning came
-                from debugging API quota exhaustion, wrong model names, and Python path and file-format errors.
-              </p>
-            </div>
-            <div class="tag-row">
-              <span class="tag">Python</span>
-              <span class="tag">Gemini API</span>
-              <span class="tag">Colab / Jupyter</span>
-            </div>
-          </article>
+        <div class="ml-directory" data-reveal>
+          <div class="dir-bar">
+            <span class="dir-path">
+              <span class="dir-path-dot" aria-hidden="true"></span>
+              <span>~/revanth/ml-projects/</span>
+            </span>
+            <span class="dir-meta">3 directories · notebooks &amp; experiments</span>
+          </div>
 
-          <article class="card card-spotlight" data-reveal data-cursor="card">
-            <div class="card-top">
-              <span class="card-eyebrow">Coursework &amp; Models · Ongoing</span>
-              <span class="card-badge card-badge-muted">Notebooks</span>
+          <div class="dir-columns" aria-hidden="true">
+            <span>Directory</span>
+            <span>Notes</span>
+            <span style="text-align: right;">Source</span>
+          </div>
+
+          <div class="dir-list">
+            <!-- Folder 1: Gemini API Foundations -->
+            <div class="dir-entry" data-cursor="card" data-cursor-label="DIR">
+              <div class="dir-name-col">
+                <svg class="dir-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <div class="dir-name-group">
+                  <span class="dir-slug">gemini-api-foundations/</span>
+                  <h3 class="dir-title">Gemini API Foundations</h3>
+                  <span class="dir-perms">drwxr-xr-x · colab / jupyter</span>
+                </div>
+              </div>
+
+              <div class="dir-desc-col">
+                <p class="dir-desc">
+                  First hands-on LLM work, wiring up the Gemini API from scratch in Colab/Jupyter; real learning came from debugging API quota exhaustion, wrong model names, and Python path/file-format errors.
+                </p>
+                <div class="dir-chips">
+                  <span class="dir-chip">Python</span>
+                  <span class="dir-chip">Gemini API</span>
+                  <span class="dir-chip">Colab / Jupyter</span>
+                </div>
+              </div>
+
+              <div class="dir-action-col">
+                <span class="dir-local-note">Early notebooks</span>
+                <span class="dir-local-note">Colab sandbox</span>
+              </div>
             </div>
-            <div>
-              <h3 class="card-title">ML-Pracs</h3>
-              <p class="card-desc" style="margin-top: 10px;">
-                Ongoing ML practice notebooks and small models covering classic algorithms, feature engineering, and
-                data preparation alongside university coursework.
-              </p>
-            </div>
-            <div class="tag-row">
-              <span class="tag">Classic ML</span>
-              <span class="tag">Data Prep</span>
-              <span class="tag">Python</span>
-            </div>
-            <div class="card-footer">
-              <div class="card-links">
-                <a href="https://github.com/revanth01-code/ML-Pracs-.git" target="_blank" rel="noopener noreferrer"
-                  class="inline-link" data-cursor="link">
-                  <span>GitHub</span>
+
+            <!-- Folder 2: ML-Pracs -->
+            <div class="dir-entry" data-cursor="card" data-cursor-label="DIR">
+              <div class="dir-name-col">
+                <svg class="dir-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <div class="dir-name-group">
+                  <span class="dir-slug">ML-Pracs/</span>
+                  <h3 class="dir-title">ML-Pracs</h3>
+                  <span class="dir-perms">drwxr-xr-x · ongoing practice</span>
+                </div>
+              </div>
+
+              <div class="dir-desc-col">
+                <p class="dir-desc">
+                  Ongoing folder of ML practice notebooks and small models — classic algorithms and data prep alongside coursework.
+                </p>
+                <div class="dir-chips">
+                  <span class="dir-chip">Classic ML</span>
+                  <span class="dir-chip">Data Prep</span>
+                  <span class="dir-chip">Coursework</span>
+                </div>
+              </div>
+
+              <div class="dir-action-col">
+                <a href="https://github.com/revanth01-code/ML-Pracs-.git" target="_blank" rel="noopener noreferrer" class="inline-link" data-cursor="link">
+                  <span>Open folder</span>
                   <span class="arrow" aria-hidden="true">↗</span>
                 </a>
+                <span class="dir-local-note">GitHub repo</span>
               </div>
-              <span class="status-muted">Continuous Practice</span>
             </div>
-          </article>
+
+            <!-- Folder 3: MLProjects -->
+            <div class="dir-entry" data-cursor="card" data-cursor-label="DIR">
+              <div class="dir-name-col">
+                <svg class="dir-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <div class="dir-name-group">
+                  <span class="dir-slug">MLProjects/</span>
+                  <h3 class="dir-title">MLProjects</h3>
+                  <span class="dir-perms">drwxr-xr-x · applied models</span>
+                </div>
+              </div>
+
+              <div class="dir-desc-col">
+                <p class="dir-desc">
+                  A dedicated folder of machine learning projects — the next step up from the early experiments and practice notebooks above.
+                </p>
+                <div class="dir-chips">
+                  <span class="dir-chip">Python</span>
+                  <span class="dir-chip">ML Pipelines</span>
+                  <span class="dir-chip">Step-up Projects</span>
+                </div>
+              </div>
+
+              <div class="dir-action-col">
+                <a href="https://github.com/revanth01-code/MLProjects.git" target="_blank" rel="noopener noreferrer" class="inline-link" data-cursor="link">
+                  <span>Open folder</span>
+                  <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+                <span class="dir-local-note">GitHub repo</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -2708,7 +2984,7 @@
       }
 
       const navLinks = document.querySelectorAll('[data-nav-target]');
-      const trackedSections = ['work', 'earlier-builds', 'ml-work', 'skills', 'about', 'contact']
+      const trackedSections = ['work', 'earlier-builds', 'ml-projects', 'skills', 'about', 'contact']
         .map(function (id) { return document.getElementById(id); })
         .filter(Boolean);
 
@@ -2785,36 +3061,56 @@
       }
 
       /* --------------------------------------------------------------------
-         6. THEME TOGGLE (RESPECTS prefers-color-scheme BY DEFAULT)
+         6. THEME TOGGLE (LIGHT THEME BY DEFAULT, WITH DARK MODE OPTION)
          -------------------------------------------------------------------- */
       const themeToggle = document.getElementById('themeToggle');
       const themeIcon = document.getElementById('themeIcon');
-      const systemDarkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+      const themeLabel = document.getElementById('themeLabel');
+      const THEME_KEY = 'portfolio-theme';
 
-      function getEffectiveTheme() {
-        const explicit = document.documentElement.getAttribute('data-theme');
-        if (explicit) return explicit;
-        return systemDarkMedia.matches ? 'dark' : 'light';
+      function getSavedTheme() {
+        try {
+          const saved = window.localStorage.getItem(THEME_KEY);
+          if (saved === 'dark' || saved === 'light') return saved;
+        } catch (err) { }
+        return 'light';
       }
 
-      function renderThemeIcon() {
-        if (!themeIcon) return;
-        const isDark = getEffectiveTheme() === 'dark';
-        if (isDark) {
-          themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
-        } else {
-          themeIcon.innerHTML = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
+      function applyTheme(theme, persist) {
+        document.documentElement.setAttribute('data-theme', theme);
+        if (persist) {
+          try { window.localStorage.setItem(THEME_KEY, theme); } catch (err) { }
+        }
+        renderThemeToggle(theme);
+      }
+
+      function renderThemeToggle(theme) {
+        const isDark = theme === 'dark';
+        if (themeIcon) {
+          if (isDark) {
+            themeIcon.innerHTML = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
+          } else {
+            themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+          }
+        }
+        if (themeLabel) {
+          themeLabel.textContent = isDark ? 'Light' : 'Dark';
+        }
+        if (themeToggle) {
+          const nextLabel = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+          themeToggle.setAttribute('aria-label', nextLabel);
+          themeToggle.setAttribute('title', nextLabel);
+          themeToggle.setAttribute('aria-pressed', String(isDark));
         }
       }
 
-      renderThemeIcon();
-      systemDarkMedia.addEventListener('change', renderThemeIcon);
+      applyTheme(getSavedTheme(), false);
 
       if (themeToggle) {
         themeToggle.addEventListener('click', function () {
-          const next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', next);
-          renderThemeIcon();
+          const current = document.documentElement.getAttribute('data-theme') || 'light';
+          const next = current === 'dark' ? 'light' : 'dark';
+          applyTheme(next, true);
         });
       }
 
